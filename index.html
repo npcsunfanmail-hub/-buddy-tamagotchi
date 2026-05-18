@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Buddy the Bunny</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app">
+        <div id="iphone-frame">
+            <div id="notch"></div>
+            <div id="status-bar">
+                <span id="time"></span>
+                <span id="battery"></span>
+            </div>
+            
+            <div id="game-container">
+                <div id="stats-bar">
+                    <div class="stat">
+                        <span class="stat-icon">🍎</span>
+                        <div class="stat-bar"><div id="hunger-bar" class="stat-fill hunger"></div></div>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-icon">😊</span>
+                        <div class="stat-bar"><div id="happiness-bar" class="stat-fill happiness"></div></div>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-icon">⚡</span>
+                        <div class="stat-bar"><div id="energy-bar" class="stat-fill energy"></div></div>
+                    </div>
+                    <div id="days-counter">Day: <span id="day-count">1</span></div>
+                </div>
+
+                <div id="room">
+                    <div id="wall"></div>
+                    <div id="floor"></div>
+                    
+                    <div id="bed" class="furniture" onclick="interact('bed')">
+                        <div class="bed-frame"></div>
+                        <div class="pillow"></div>
+                        <div class="blanket"></div>
+                        <div class="furniture-label">💤 Rest</div>
+                    </div>
+                    
+                    <div id="tv" class="furniture" onclick="interact('tv')">
+                        <div class="tv-screen"></div>
+                        <div class="tv-stand"></div>
+                        <div class="furniture-label">📺 TV</div>
+                    </div>
+                    
+                    <div id="fridge" class="furniture" onclick="interact('fridge')">
+                        <div class="fridge-body"></div>
+                        <div class="fridge-handle"></div>
+                        <div class="furniture-label">🍕 Eat</div>
+                    </div>
+                    
+                    <div id="window">
+                        <div class="window-frame"></div>
+                        <div id="sky"></div>
+                    </div>
+
+                    <div id="bunny-container">
+                        <div id="chat-bubble" class="hidden">
+                            <p id="chat-text"></p>
+                        </div>
+                        
+                        <div id="bunny">
+                            <div id="bunny-body">
+                                <div id="bunny-head">
+                                    <div id="left-ear" class="ear">
+                                        <div class="ear-inner"></div>
+                                    </div>
+                                    <div id="right-ear" class="ear">
+                                        <div class="ear-inner"></div>
+                                    </div>
+                                    <div id="face">
+                                        <div id="left-eye" class="eye">
+                                            <div class="eye-highlight"></div>
+                                            <div class="eye-highlight-small"></div>
+                                        </div>
+                                        <div id="right-eye" class="eye">
+                                            <div class="eye-highlight"></div>
+                                            <div class="eye-highlight-small"></div>
+                                        </div>
+                                        <div id="nose"></div>
+                                        <div id="mouth"></div>
+                                        <div id="cheeks">
+                                            <div class="cheek"></div>
+                                            <div class="cheek"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div id="bunny-torso">
+                                    <div class="overalls">
+                                        <div class="overall-strap left"></div>
+                                        <div class="overall-strap right"></div>
+                                        <div class="overall-pocket"></div>
+                                        <div class="overall-button"></div>
+                                        <div class="overall-star">★</div>
+                                    </div>
+                                </div>
+                                <div id="bunny-belly"></div>
+                                <div id="bunny-arms">
+                                    <div id="left-arm" class="arm">
+                                        <div class="paw"></div>
+                                    </div>
+                                    <div id="right-arm" class="arm">
+                                        <div class="paw"></div>
+                                    </div>
+                                </div>
+                                <div id="bunny-legs">
+                                    <div id="left-leg" class="leg">
+                                        <div class="foot"></div>
+                                    </div>
+                                    <div id="right-leg" class="leg">
+                                        <div class="foot"></div>
+                                    </div>
+                                </div>
+                                <div id="bunny-tail" class="tail"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                <div id="settings-modal" class="hidden">
+                    <div id="settings-content">
+                        <h2>⚙️ Settings</h2>
+                        <div class="setting-group">
+                            <label for="api-key-input">Groq API Key</label>
+                            <input type="password" id="api-key-input" placeholder="gsk_xxxxxxxxxxxx">
+                            <p class="hint">Get a free key at <a href="https://console.groq.com" target="_blank">console.groq.com</a></p>
+                        </div>
+                        <button id="save-api-key-btn" onclick="saveApiKey()">Save</button>
+                        <button id="close-settings-btn" onclick="closeSettings()">Close</button>
+                    </div>
+                </div>
+                </div>
+
+                <div id="controls">
+                    <button id="chat-btn" onclick="openChat()">💬 Chat</button>
+                    <button id="settings-btn" onclick="openSettings()">⚙️</button>
+                    <button id="restart-btn" class="hidden" onclick="restartGame()">🔄 Restart</button>
+                </div>
+
+                <div id="chat-input" class="hidden">
+                    <div id="chat-input-header">
+                        <span id="chat-input-title">Talk to Buddy!</span>
+                        <button id="close-chat" onclick="closeChat()">✕</button>
+                    </div>
+                    <div id="chat-input-body">
+                        <input type="text" id="message-input" placeholder="Type a message..." onkeypress="handleKeyPress(event)">
+                        <button id="send-btn" onclick="sendMessage()">Send</button>
+                    </div>
+                </div>
+
+                <div id="action-overlay" class="hidden">
+                    <p id="action-text"></p>
+                </div>
+
+                <div id="death-overlay" class="hidden">
+                    <div id="death-content">
+                        <h1>💔 Buddy passed away...</h1>
+                        <p>You forgot to feed them. Take better care next time!</p>
+                        <p>Days lived: <span id="final-days">0</span></p>
+                        <button onclick="restartGame()">🔄 New Buddy</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
